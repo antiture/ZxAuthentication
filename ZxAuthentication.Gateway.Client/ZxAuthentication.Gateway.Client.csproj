@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Aspect\ZxEnvironment\ZxEnvironment.csproj" />
+    <ProjectReference Include="..\..\Library\ZxAuthentication.Presentation\ZxAuthentication.Presentation.csproj" />
+    <ProjectReference Include="..\..\Library\ZxBase\ZxBase.csproj" />
+    <ProjectReference Include="..\..\Tool\ZxTool\ZxTool.csproj" />
+    <ProjectReference Include="..\ZxAuthentication.Contract\ZxAuthentication.Contract.csproj" />
+ 
+  </ItemGroup>
+
+</Project>

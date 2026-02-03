@@ -1,0 +1,282 @@
+.zxauthentication-panel {
+    position: fixed;
+    right: 24px;
+    top: 24px;
+    z-index: 1000;
+    color: #ffffff;
+}
+
+.zxauthentication-enter {
+    box-shadow: 0px 6px 7px -4px rgba(0,0,0,0.2),0px 11px 15px 1px rgba(0,0,0,0.14),0px 4px 20px 3px rgba(0,0,0,0.12);
+    padding: 0px !important;
+    border-radius: 50%;
+    background-color: #27272f;
+}
+
+    .zxauthentication-enter .zxauthentication-icon {
+        margin-right: 0px !important;
+        width: 35px;
+        height: 35px;
+    }
+
+.zxauthentication-list {
+    font-size: 1rem;
+    transition: all 0.3s ease-in-out;
+    background-color: #27272f;
+    /*padding: 8px 0px;*/
+    display: none;
+    border-radius: 2px;
+    box-shadow: 0px 6px 7px -4px rgba(0,0,0,0.2),0px 11px 15px 1px rgba(0,0,0,0.14),0px 4px 20px 3px rgba(0,0,0,0.12);
+}
+.zxauthentication-cask{
+    position: absolute;
+    width: 100% ;
+    height: 100vh;
+    top: 0px;
+    left: 0px;
+
+}
+.zxauthentication-singin {
+    display: flex;
+    padding: 8px 20px 8px 10px;
+    margin: 0px;
+    cursor: pointer;
+}
+
+.zxauthentication-icon-provider {
+    background-color: #19a98c !important;
+    position:absolute;
+    width: 18px !important;
+    height:18px !important;
+    bottom: -4px;
+    right:-8px;
+}
+/*////////////////////////////////*/
+.zxauthentication-avatar {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    position: relative; 
+    width: fit-content;
+    margin: auto;
+    padding-right: 12px;
+}
+
+.zxauthentication-item-action:hover {
+    background-color: rgba(173, 216, 230, 0.1);
+}
+
+
+
+.zxauthentication-state-a .zxauthentication-list {
+    display: flex !important;
+    flex-direction: column;
+    box-shadow: 0px 6px 7px -4px rgba(0,0,0,0.2),0px 11px 15px 1px rgba(0,0,0,0.14),0px 4px 20px 3px rgba(0,0,0,0.12);
+}
+
+    .zxauthentication-state-a .zxauthentication-list a {
+        color: #ffffff !important;
+    }
+
+        .zxauthentication-state-a .zxauthentication-list a:hover {
+            color: #2196f3 !important;
+        }
+
+.zxauthentication-state-a.zxauthentication-panel-light .zxauthentication-list {
+    display: flex !important;
+    flex-direction: column;
+    color: #27272f !important;
+    background-color: #ffffff;
+    box-shadow: 0px 6px 7px -4px rgba(0,0,0,0.2),0px 11px 15px 1px rgba(0,0,0,0.14),0px 4px 20px 3px rgba(0,0,0,0.12);
+}
+
+    .zxauthentication-state-a.zxauthentication-panel-light .zxauthentication-list a {
+        color: #27272f !important;
+    }
+
+        .zxauthentication-state-a.zxauthentication-panel-light .zxauthentication-list a:hover {
+            color: #2196f3 !important;
+        }
+
+.zxauthentication-state-a .zxauthentication-enter {
+    display: none !important;
+}
+/*============light==============*/
+
+.zxauthentication-panel-light {
+    color: #27272f;
+}
+
+    .zxauthentication-panel-light .zxauthentication-enter {
+        color: #27272f;
+        background-color: #ffffff;
+    }
+
+    .zxauthentication-panel-light .zxauthentication-list {
+        color: #27272f;
+        background-color: #ffffff;
+    }
+
+    .zxauthentication-panel-light.zxauthentication-panel-loged.zxauthentication-state-a {
+        background-color: white;
+        box-shadow: 0px 6px 7px -4px rgba(0,0,0,0.1),0px 11px 15px 1px rgba(0,0,0,0.1),0px 4px 20px 3px rgba(0,0,0,0.06);
+    }
+
+.zxauthentication-userinfo {
+    text-align: center;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    flex-direction: column;
+}
+
+    .zxauthentication-userinfo p {
+        margin-bottom: 0px;
+    }
+
+.zxauthentication-icon-logo-site {
+    display: none !important;
+}
+.zxauthentication-avatar { 
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+}
+
+
+@media (max-width: 768px) {
+    .zxauthentication-panel {
+        right: 0px;
+        top: 0px;
+        z-index: 1000;
+    }
+
+    .zxauthentication-enter {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+    }
+
+    .zxauthentication-list {
+        width: 100vw;
+        height: 100vh;
+        padding: 140px 0px;
+        align-items: end;
+        justify-content: flex-end;
+    }
+
+    .zxauthentication-item-action {
+        display: flex;
+        flex-direction: row-reverse;
+        width: 100%;
+        padding-right: 60px;
+        margin-bottom: 8px;
+        border-bottom: solid 1px;
+    }
+
+    .zxauthentication-icon {
+        margin: 8px 0px 0px 12px;
+        margin-right: 0px !important;
+    }
+
+    .zxauthentication-icon-login {
+        margin: 0px;
+    }
+
+    #zxauthenticationSinginNotice {
+        padding-right: 60px;
+        margin-bottom: 8px;
+    }
+
+    .zxauthentication-icon.zxauthentication-icon-logo-site {
+        display: block !important;
+        width: 7rem;
+        height: 100%;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .zxauthentication-avatar {
+        padding-right: 60px;
+        margin-bottom: 0px;
+        padding-bottom:0px;
+    }
+    .zxauthentication-userinfo {
+        padding-right: 60px;
+        justify-content:flex-end;
+        align-items:flex-end;
+        margin-bottom:24px
+    }
+}
+
+.zxauthentication-icon {
+    display: inline-block;
+    margin-right: 8px;
+    margin-top: -0.15rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+    .zxauthentication-icon:hover {
+        background-color: royalblue;
+    }
+
+.zxauthentication-icon-logo-art {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/LogoArt.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/LogoArt.svg');
+}
+
+.zxauthentication-icon-user {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-user.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-user.svg'); 
+}
+
+.zxauthentication-icon-login {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-login.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-login.svg');
+}
+
+.zxauthentication-icon-email {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-email.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-email.svg');
+}
+
+.zxauthentication-icon-google {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-google.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-google.svg');
+}
+
+.zxauthentication-icon-linkedin {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-linkedin.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-linkedin.svg');
+}
+
+.zxauthentication-icon-entra {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-microsoft.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-microsoft.svg');
+}
+
+
+.zxauthentication-icon-wechat {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-wechat.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-wechat.svg');
+}
+
+.zxauthentication-icon-github {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-github.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-github.svg');
+}
+
+.zxauthentication-icon-anonyme {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-anonyme.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/logo-anonyme.svg');
+}
+.zxauthentication-icon-back {
+    -webkit-mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-back.svg');
+    mask-image: url('/_content/ZxAuthentication.Presentation/images/icon-back.svg');
+}

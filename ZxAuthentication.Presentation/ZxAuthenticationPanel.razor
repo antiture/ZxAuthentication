@@ -1,0 +1,203 @@
+﻿@using Microsoft.JSInterop
+@using Microsoft.AspNetCore.WebUtilities
+@using ZxEnvironment
+
+@inject EnvFactory envFac
+@inject NavigationManager Nav
+@inject ZxAuthenticationFacade Auth
+@inject ILoginService? NativeLogin
+@inject IJSRuntime JS
+
+@{
+    var avatar = Auth.CurrentState.AvatarUrl;
+    bool invalid = string.IsNullOrWhiteSpace(avatar) ||
+                   !(avatar.StartsWith("http://") || avatar.StartsWith("https://"));
+    var imgSrc = invalid
+        ? "/_content/ZxAuthentication.Presentation/images/icon-user.svg"
+        : avatar;
+    var providerCss = Auth.CurrentState.Provider?.ToLower() ?? "unknown";
+}
+
+<div class="zxauthentication-panel
+    @(IsDark == false ? "zxauthentication-panel-light" : "")
+    @(Auth.CurrentState.IsAuthenticated ? "zxauthentication-panel-loged" : "")"
+     id="zxauthenticationPanel">
+
+    @if (Auth.CurrentState.IsAuthenticated)
+    {
+        <div class="zxauthentication-item-a zxauthentication-avatar zxauthentication-enter zxauthentication-singin zxauthentication-singin-swith">
+            <img id="userImage"
+                 src="@imgSrc" width="34" height="34" style="border-radius:50%;"
+                 onerror="this.onerror=null;this.src='/_content/ZxAuthentication.Presentation/images/icon-user.svg';" />
+        </div>
+
+        <div class="zxauthentication-list">
+            <div class="zxauthentication-item-a zxauthentication-avatar zxauthentication-singin zxauthentication-singin-swith">
+                <img id="userImage"
+                     src="@imgSrc" width="34" height="34" style="border-radius:50%;"
+                     onerror="this.onerror=null;this.src='/_content/ZxAuthentication.Presentation/images/icon-user.svg';" />
+                <div class="zxauthentication-icon zxauthentication-icon-provider zxauthentication-icon-@providerCss"></div>
+            </div>
+
+            <div class="zxauthentication-item-b zxauthentication-userinfo zxauthentication-singin">
+                <p>@Auth.CurrentState.UserName</p>
+                <p style="font-size: 0.8rem;">@Auth.CurrentState.Email</p>
+            </div>
+
+            <a class="zxauthentication-item-b zxauthentication-item-action zxauthentication-singin zxauthentication-sigin-anonyme"
+               id="zxauthenticationSingout"
+               @onclick="Auth.LogoutAsync">
+                <div class="zxauthentication-icon zxauthentication-icon-anonyme"></div>
+                Logout
+            </a>
+
+            <a class="zxauthentication-item-b zxauthentication-item-action zxauthentication-singin zxauthentication-singin-swith">
+                <div class="zxauthentication-icon zxauthentication-icon-back"></div>
+                Back
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="zxauthentication-item-a zxauthentication-singin zxauthentication-enter zxauthentication-singin-swith"
+             id="zxauthenticationSinginButton">
+            <div class="zxauthentication-icon zxauthentication-icon-login"></div>
+        </div>
+
+        <div class="zxauthentication-list">
+            <div class="zxauthentication-icon zxauthentication-icon-logo-art zxauthentication-icon-logo-site"></div>
+            <p class="zxauthentication-item-b zxauthentication-singin" id="zxauthenticationSinginNotice">Singin with:</p>
+
+            <a @onclick="LoginAuto"
+               class="zxauthentication-item-b zxauthentication-item-action zxauthentication-singin zxauthentication-singin-auto">
+                <div class="zxauthentication-icon zxauthentication-icon-login"></div>
+                直接登录
+            </a>
+
+            @foreach (var provider in Providers)
+            {
+                <a @onclick="@(() => LoginWith(provider))"
+                   class="zxauthentication-item-b zxauthentication-item-action zxauthentication-singin zxauthentication-singin-@provider.ToLower()">
+                    <div class="zxauthentication-icon zxauthentication-icon-@provider.ToLower()"></div>
+                    @GetProviderLabel(provider)
+                </a>
+            }
+
+            <a class="zxauthentication-item-b zxauthentication-item-action zxauthentication-singin zxauthentication-sigin-anonyme zxauthentication-singin-swith">
+                <div class="zxauthentication-icon zxauthentication-icon-anonyme"></div>
+                Anonyme
+            </a>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<string> Providers { get; set; } = new() { "google", "entra", "linkedin", "github" };
+    [Parameter] public bool? IsDark { get; set; } = true;
+    [Parameter] public string ReturnPath { get; set; } = string.Empty;
+
+    // ★ 不再用 _loggingIn 拦截点击, 避免『第二次点击无反应』
+    private async Task LoginWith(string provider)
+    {
+        if (OperatingSystem.IsBrowser())
+        {
+            LoginWithNavigatorExplicit(provider);
+            return;
+        }
+
+        if (NativeLogin is not null)
+        {
+            // ★ 每次点击前强制取消上一轮
+            await NativeLogin.CancelPendingAsync();
+
+            var ok = await NativeLogin.LoginAsync(ELoginFlow.ExplicitProvider, provider);
+            if (ok) { await Auth.InitAsync(); StateHasChanged(); }
+        }
+        else
+        {
+            LoginWithNavigatorExplicit(provider);
+        }
+    }
+
+    private async Task LoginAuto()
+    {
+        if (OperatingSystem.IsBrowser())
+        {
+            LoginWithNavigatorAuto();
+            return;
+        }
+
+        if (NativeLogin is not null)
+        {
+            await NativeLogin.CancelPendingAsync();
+
+            var ok = await NativeLogin.LoginAsync(ELoginFlow.Auto, provider: null);
+            if (ok) { await Auth.InitAsync(); StateHasChanged(); }
+        }
+    }
+
+    private string NormalizeReturnPath()
+    {
+        var actuelRelativePath = UriHelper.NormalizeToRelativePath(Nav.Uri, Nav);
+        return !string.IsNullOrWhiteSpace(ReturnPath)
+            ? UriHelper.NormalizeToRelativePath(ReturnPath, Nav)
+            : (!string.IsNullOrWhiteSpace(actuelRelativePath) && actuelRelativePath != "/") ? actuelRelativePath : "/";
+    }
+
+    private void LoginWithNavigatorExplicit(string provider)
+    {
+        var env = envFac.GetParam();
+        var path = NormalizeReturnPath();
+
+        var urlBase = env.BuildAuthLoginUrl(provider.ToLowerInvariant(), path);
+        var url = QueryHelpers.AddQueryString(urlBase, new Dictionary<string, string?>
+            {
+                ["prompt"] = "select_account",
+                ["max_age"] = "0",
+            });
+
+        Nav.NavigateTo(url, forceLoad: true);
+    }
+
+    private void LoginWithNavigatorAuto()
+    {
+        var env = envFac.GetParam();
+        var path = NormalizeReturnPath();
+        var url = env.BuildAuthLoginUrl("google", path);
+        Nav.NavigateTo(url, forceLoad: true);
+    }
+
+    private string GetProviderLabel(string provider) => provider.ToLowerInvariant() switch
+    {
+        "google" => "Google",
+        "entra" => "Microsoft",
+        "linkedin" => "LinkedIn",
+        "wechat" => "微信",
+        "github" => "Github",
+        _ => provider
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RetryUntilAuthenticatedAsync();
+        StateHasChanged();
+    }
+
+    private async Task RetryUntilAuthenticatedAsync(int maxAttempts = 1, int delayMs = 300, CancellationToken cancellationToken = default)
+    {
+        int delay = delayMs;
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            await Auth.InitAsync();
+            if (Auth.CurrentState.IsAuthenticated) return;
+            await Task.Delay(delay, cancellationToken);
+            delay = Math.Min(delay * 2, 5000);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await JS.InvokeVoidAsync("initZxAuthenticationPanel");
+    }
+}
